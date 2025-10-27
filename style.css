@@ -1,207 +1,206 @@
-/* --- CSS STYLING LENGKAP UNTUK DARK MODE & PAO --- */
+/* Custom properties for theme */
 :root {
-    /* Warna untuk Dark Mode (Warna Default) */
-    --background-dark: #121212;
-    --text-light: #ffffff;
-    --primary-green: #38c172; /* Hijau Tombol */
-    --card-dark: #1f1f1f; /* Warna latar belakang kartu */
-    --padding-base: 16px;
-
-    /* Variabel untuk Light Mode (Sudah Diperbaiki: Putih/Abu-abu Muda) */
-    --background-light: #f5f5f5; 
-    --text-dark: #121212; 
-    --card-light: #ffffff; 
+    --primary-green: #4CAF50;
+    --secondary-green: #388E3C;
+    --background-light: #f4f4f9;
+    --text-dark: #333333;
+    --card-background-light: #ffffff;
+    --border-light: #dddddd;
+    --input-background-light: #eeeeee;
 }
 
+/* Dark mode styles */
+body.dark-mode {
+    --background-light: #121212;
+    --text-dark: #ffffff;
+    --card-background-light: #1e1e1e;
+    --border-light: #333333;
+    --input-background-light: #2c2c2c;
+    --primary-green: #66BB6A;
+    --secondary-green: #388E3C;
+}
+
+/* Global Styles */
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
     margin: 0;
     padding: 0;
-    background-color: var(--background-dark);
-    color: var(--text-light);
+    transition: background-color 0.5s, color 0.5s;
     line-height: 1.6;
-    transition: background-color 0.3s, color 0.3s; /* Transisi untuk tema */
-}
-
-/* GAYA TEMA TERANG (LIGHT MODE) */
-body.light-mode {
-    background-color: var(--background-light); 
-    color: var(--text-dark); 
-}
-
-body.light-mode header {
-    background-color: var(--card-light);
-    border-bottom: 1px solid #ccc;
-    color: var(--text-dark);
-}
-
-body.light-mode header .logo {
-    color: var(--text-dark);
-}
-
-body.light-mode .detail-card,
-body.light-mode .card-navigation {
-    background-color: var(--card-light); 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    color: var(--text-dark);
-}
-
-body.light-mode .card-image-content,
-body.light-mode .calculator-input input {
-    border: 1px solid #ccc;
-    background-color: #f8f8f8;
-    color: var(--text-dark);
-}
-
-body.light-mode .card-title-center {
-    background-color: #e0e0e0;
-    color: var(--text-dark);
-}
-
-body.light-mode .calculator-output {
-    background-color: #f0f0f0;
-}
-/* END GAYA TEMA TERANG */
-
-
-header {
-    background-color: var(--background-dark);
-    padding: var(--padding-base);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #333;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 1.2em;
-    font-weight: bold;
-    color: var(--text-light);
-}
-
-.icon-moon {
-    font-size: 1.5em;
-    cursor: pointer;
-    user-select: none;
 }
 
 .container {
     max-width: 800px;
     margin: 0 auto;
-    padding: var(--padding-base);
+    padding: 20px;
 }
 
-/* Styling Judul dan Deskripsi */
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--card-background-light);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: var(--primary-green);
+}
+
+#theme-toggle {
+    cursor: pointer;
+    font-size: 1.5em;
+    padding: 5px;
+}
+
+/* Title and Subtitle */
 .title-section {
     text-align: center;
-    padding: 20px 0;
+    margin-bottom: 30px;
 }
 
-.subtitle {
-    font-size: 0.9em;
-    color: #ccc;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-}
-
-h1 {
+.title-section h1 {
+    font-size: 2.5em;
     color: var(--primary-green);
-    font-size: 1.8em;
     margin: 0;
 }
 
-/* Styling Kartu Info & Detail Umum */
+.title-section .subtitle {
+    color: #999;
+    font-size: 0.9em;
+    margin: 0 0 5px 0;
+}
+
+/* Detail Card (For main content) */
 .detail-card {
-    background-color: var(--card-dark);
-    padding: 25px;
+    background-color: var(--card-background-light);
+    padding: 20px;
     border-radius: 12px;
-    margin-top: 20px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    border: 1px solid var(--border-light);
+    transition: background-color 0.5s, box-shadow 0.5s;
 }
 
 .detail-card h2 {
-    color: var(--primary-green);
+    color: var(--secondary-green);
     border-bottom: 2px solid var(--primary-green);
     padding-bottom: 5px;
-    margin-bottom: 15px;
+    margin-top: 0;
 }
 
-.detail-card ul, .detail-card ol {
-    padding-left: 15px;
+.detail-card p {
+    text-align: justify;
 }
 
-/* GAYA GAMBAR DI HALAMAN DETAIL (BESAR) */
+.detail-card ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.detail-card ul li {
+    background: var(--input-background-light);
+    margin-bottom: 8px;
+    padding: 10px;
+    border-left: 5px solid var(--primary-green);
+    border-radius: 4px;
+}
+
+/* Card Image Styles (for detail card header) */
 .card-image-content {
-    width: 100%;
-    height: 180px; 
+    height: 150px;
     background-size: cover;
     background-position: center;
-    border-radius: 8px; 
+    border-radius: 8px;
     margin-bottom: 20px;
-    border: 1px solid #333;
 }
 
-
-/* GAYA KARTU NAVIGASI UTAMA (KECIL) */
+/* Navigation Cards (Menu) */
 .card-navigation {
-    background-color: var(--card-dark);
+    background-color: var(--card-background-light);
     border-radius: 12px;
-    overflow: hidden; 
-    margin-bottom: 25px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 15px;
     cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
 }
 
 .card-navigation:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
 }
 
 .card-image-placeholder {
-    width: 100%;
-    height: 100px; 
+    width: 80px;
+    height: 60px;
+    background-color: var(--input-background-light);
     background-size: cover;
     background-position: center;
-    border-bottom: 1px solid #333;
+    border-radius: 8px;
 }
 
 .card-title-center {
-    padding: 15px 10px;
-    text-align: center;
-    font-size: 1.2em;
-    font-weight: bold;
-    color: var(--text-light);
-    background-color: #2a2a2a; 
-    transition: background-color 0.3s, color 0.3s;
+    font-weight: 600;
+    color: var(--text-dark);
 }
 
+/* Buttons */
 .btn-green-full {
-    display: block;
-    width: 100%;
-    padding: 15px;
     background-color: var(--primary-green);
-    color: var(--text-light);
-    text-align: center;
-    text-decoration: none;
-    border-radius: 0 0 12px 12px; 
-    font-weight: bold;
-    font-size: 1.1em;
-    transition: background-color 0.3s;
+    color: white;
     border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
     cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    white-space: nowrap; /* Prevents button text from wrapping */
 }
 
 .btn-green-full:hover {
-    background-color: #2d9a5b;
+    background-color: var(--secondary-green);
 }
 
-/* Styling untuk Kalkulator */
+.btn-green {
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn-green:hover {
+    background-color: var(--secondary-green);
+}
+
+.btn-back {
+    width: auto;
+    margin-top: 25px;
+    display: inline-block;
+    padding: 8px 15px;
+}
+
+/* Calculator Styles */
 .calculator-input {
     margin-bottom: 15px;
 }
@@ -209,84 +208,61 @@ h1 {
 .calculator-input label {
     display: block;
     margin-bottom: 5px;
-    font-weight: bold;
+    font-weight: 600;
 }
 
-.calculator-input input {
+.calculator-input input[type="number"] {
     width: 100%;
     padding: 10px;
-    border: 1px solid #444;
-    background-color: #333;
-    color: var(--text-light);
-    border-radius: 6px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background-color: var(--input-background-light);
+    color: var(--text-dark);
     box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.calculator-input input[type="number"]:focus {
+    border-color: var(--primary-green);
+    outline: none;
 }
 
 .calculator-output {
-    margin-top: 20px;
+    margin-top: 25px;
     padding: 15px;
-    background-color: #2a2a2a;
+    border: 1px dashed var(--primary-green);
     border-radius: 8px;
-    transition: background-color 0.3s;
+    background-color: var(--input-background-light);
 }
 
-.calculator-output p {
-    margin: 5px 0;
+.calculator-output h3 {
+    color: var(--primary-green);
+    margin-top: 0;
 }
 
-.btn-green {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    background-color: var(--primary-green);
-    color: var(--text-light);
-    text-align: center;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 1.1em;
-    transition: background-color 0.3s;
-    border: none;
-    cursor: pointer;
-    margin-top: 20px;
-}
-
-.btn-green:hover {
-    background-color: #2d9a5b;
-}
-
-.btn-back {
-    background-color: #666 !important;
-    margin-top: 15px;
-}
-
-
-/* --- ANIMASI SCROLL (ZOOM & SLIDE UP PALING KEREN) --- */
-
-/* 1. Keadaan Awal: Elemen sedikit mengecil, tidak terlihat, dan berada di bawah */
+/* Scroll Animation */
 .fade-in {
     opacity: 0;
-    transform: translateY(30px) scale(0.95); 
-    /* Menggunakan cubic-bezier untuk efek pantulan/per yang keren */
-    transition: opacity 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-                transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* 2. Keadaan Akhir: Elemen Muncul dan kembali ke ukuran normal */
-.fade-in.appear {
+.fade-in.active {
     opacity: 1;
-    transform: translateY(0) scale(1); /* Kembali ke posisi dan ukuran normal */
+    transform: translateY(0);
 }
 
-/* Pertahankan pengecualian untuk elemen yang harus selalu terlihat */
-#landing-page, 
-header, 
-.title-section, 
-.detail-card > h2,
-.detail-card > p,
-.detail-card > h3,
-.detail-card > ul {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+/* Responsive */
+@media (max-width: 600px) {
+    .card-navigation {
+        grid-template-columns: 60px 1fr;
+    }
+    .card-navigation .btn-green-full {
+        grid-column: 1 / 3;
+    }
+    .card-image-placeholder {
+        width: 60px;
+        height: 45px;
+    }
 }
